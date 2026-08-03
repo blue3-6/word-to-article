@@ -1,0 +1,132 @@
+{
+  "typography": [
+    {
+      "id": "standard",
+      "name": "标准排版",
+      "tags": ["通用", "标准"],
+      "description": "适合大多数场景的标准排版",
+      "title": {
+        "font_size": "22px",
+        "font_weight": "bold",
+        "line_height": "1.4",
+        "margin_bottom": "8px",
+        "letter_spacing": "0.5px"
+      },
+      "subtitle": {
+        "font_size": "16px",
+        "font_weight": "normal",
+        "line_height": "1.5",
+        "color": "text_secondary",
+        "margin_bottom": "16px"
+      },
+      "body": {
+        "font_size": "15px",
+        "line_height": "1.8",
+        "margin_bottom": "12px",
+        "text_align": "justify",
+        "letter_spacing": "0.3px"
+      },
+      "highlight": {
+        "font_weight": "bold",
+        "color": "accent"
+      }
+    },
+    {
+      "id": "compact",
+      "name": "紧凑排版",
+      "tags": ["信息密集", "数据"],
+      "description": "信息量大时的紧凑排版",
+      "title": {
+        "font_size": "20px",
+        "font_weight": "bold",
+        "line_height": "1.3",
+        "margin_bottom": "6px",
+        "letter_spacing": "0.3px"
+      },
+      "subtitle": {
+        "font_size": "14px",
+        "font_weight": "normal",
+        "line_height": "1.4",
+        "color": "text_secondary",
+        "margin_bottom": "12px"
+      },
+      "body": {
+        "font_size": "14px",
+        "line_height": "1.6",
+        "margin_bottom": "10px",
+        "text_align": "left",
+        "letter_spacing": "0.2px"
+      },
+      "highlight": {
+        "font_weight": "bold",
+        "color": "accent"
+      }
+    },
+    {
+      "id": "spacious",
+      "name": "宽松排版",
+      "tags": ["阅读", "舒适", "文艺"],
+      "description": "适合阅读舒适的宽松排版",
+      "title": {
+        "font_size": "24px",
+        "font_weight": "bold",
+        "line_height": "1.5",
+        "margin_bottom": "12px",
+        "letter_spacing": "1px"
+      },
+      "subtitle": {
+        "font_size": "17px",
+        "font_weight": "normal",
+        "line_height": "1.6",
+        "color": "text_secondary",
+        "margin_bottom": "20px"
+      },
+      "body": {
+        "font_size": "16px",
+        "line_height": "2.0",
+        "margin_bottom": "16px",
+        "text_align": "justify",
+        "letter_spacing": "0.5px"
+      },
+      "highlight": {
+        "font_weight": "bold",
+        "color": "accent",
+        "font_style": "italic"
+      }
+    },
+    {
+      "id": "artistic",
+      "name": "艺术排版",
+      "tags": ["文艺", "创意", "个性"],
+      "description": "标题突出，视觉感强",
+      "title": {
+        "font_size": "28px",
+        "font_weight": "900",
+        "line_height": "1.3",
+        "margin_bottom": "10px",
+        "letter_spacing": "2px",
+        "text_transform": "uppercase"
+      },
+      "subtitle": {
+        "font_size": "15px",
+        "font_weight": "300",
+        "line_height": "1.5",
+        "color": "text_secondary",
+        "margin_bottom": "18px",
+        "letter_spacing": "1px"
+      },
+      "body": {
+        "font_size": "15px",
+        "line_height": "1.9",
+        "margin_bottom": "14px",
+        "text_align": "left",
+        "letter_spacing": "0.4px"
+      },
+      "highlight": {
+        "font_weight": "bold",
+        "color": "accent",
+        "background": "accent_secondary"
+      }
+    }
+  ]
+}

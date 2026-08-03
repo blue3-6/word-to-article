@@ -1,0 +1,169 @@
+{
+  "decorations": [
+    {
+      "id": "academic_icons",
+      "name": "学术图标",
+      "tags": ["学术", "讲座", "论坛"],
+      "title_prefix": "\ud83d\udcca",
+      "section_divider": "\u2501\u2501\u2501\u2501\u2501\u2501",
+      "list_marker": "\u25b8",
+      "highlight_marker": "\ud83d\udccc",
+      "quote_marker": "\ud83d\udca1",
+      "footer_decoration": "\u2726 \u2726 \u2726"
+    },
+    {
+      "id": "campus_fresh_icons",
+      "name": "校园清新图标",
+      "tags": ["学生活动", "社团", "日常"],
+      "title_prefix": "\ud83d\udcda",
+      "section_divider": "\uff5e\uff5e\uff5e",
+      "list_marker": "\u2705",
+      "highlight_marker": "\u2b50",
+      "quote_marker": "\ud83d\udcac",
+      "footer_decoration": "\ud83c\udf38 \ud83c\udf38 \ud83c\udf38"
+    },
+    {
+      "id": "party_red_icons",
+      "name": "党团红色图标",
+      "tags": ["党建", "团建", "正式会议"],
+      "title_prefix": "\u2b50",
+      "section_divider": "\ud83d\udea9\ud83d\udea9\ud83d\udea9",
+      "list_marker": "\u25b6",
+      "highlight_marker": "\ud83c\udfc6",
+      "quote_marker": "\ud83d\udce2",
+      "footer_decoration": "\u2606 \u2606 \u2606"
+    },
+    {
+      "id": "festival_celebration",
+      "name": "节日庆祝图标",
+      "tags": ["节日", "庆祝", "活动"],
+      "title_prefix": "\ud83c\udf89",
+      "section_divider": "\ud83c\udfee\ud83c\udfee\ud83c\udfee",
+      "list_marker": "\ud83c\udf88",
+      "highlight_marker": "\u2728",
+      "quote_marker": "\ud83c\udf8a",
+      "footer_decoration": "\ud83c\udf86 \ud83c\udf86 \ud83c\udf86"
+    },
+    {
+      "id": "graduation_memory",
+      "name": "毕业纪念图标",
+      "tags": ["毕业", "典礼", "纪念"],
+      "title_prefix": "\ud83c\udf93",
+      "section_divider": "\uff5e\uff5e\uff5e",
+      "list_marker": "\ud83d\udc90",
+      "highlight_marker": "\ud83c\udf1f",
+      "quote_marker": "\ud83d\udcdd",
+      "footer_decoration": "\ud83c\udf93 \ud83c\udf93 \ud83c\udf93"
+    },
+    {
+      "id": "tech_modern",
+      "name": "科技现代图标",
+      "tags": ["科技", "创新", "比赛"],
+      "title_prefix": "\u26a1",
+      "section_divider": "\u2501\u2501\u2501\u2501\u2501",
+      "list_marker": "\u25b9",
+      "highlight_marker": "\ud83d\ude80",
+      "quote_marker": "\ud83d\udca1",
+      "footer_decoration": "\u25c6 \u25c6 \u25c6"
+    },
+    {
+      "id": "nature_green",
+      "name": "自然生态图标",
+      "tags": ["环保", "志愿", "户外"],
+      "title_prefix": "\ud83c\udf31",
+      "section_divider": "\u2501\u2501\u2501\u2501\u2501",
+      "list_marker": "\ud83c\udf3f",
+      "highlight_marker": "\ud83c\udf1f",
+      "quote_marker": "\ud83d\udc9a",
+      "footer_decoration": "\ud83c\udf43 \ud83c\udf43 \ud83c\udf43"
+    },
+    {
+      "id": "youth_energy",
+      "name": "青春活力图标",
+      "tags": ["文体", "比赛", "表演"],
+      "title_prefix": "\ud83c\udfa8",
+      "section_divider": "\u2726 \u2726 \u2726",
+      "list_marker": "\ud83d\udd38",
+      "highlight_marker": "\ud83d\udcab",
+      "quote_marker": "\ud83c\udfb5",
+      "footer_decoration": "\u2728\u2728\u2728"
+    },
+    {
+      "id": "business_minimal",
+      "name": "商务极简图标",
+      "tags": ["商务", "论坛", "企业"],
+      "title_prefix": "\u25aa",
+      "section_divider": "\u2500\u2500\u2500\u2500\u2500",
+      "list_marker": "\u2022",
+      "highlight_marker": "\u25ba",
+      "quote_marker": "\u203b",
+      "footer_decoration": "\u25aa \u25aa \u25aa"
+    },
+    {
+      "id": "classical_traditional",
+      "name": "古典传统图标",
+      "tags": ["文化", "传统", "展览"],
+      "title_prefix": "\ud83d\udcdc",
+      "section_divider": "\u2501\u2501\u2501\u2501\u2501",
+      "list_marker": "\u25c7",
+      "highlight_marker": "\ud83c\udfc6",
+      "quote_marker": "\ud83d\udcd6",
+      "footer_decoration": "\u25c6 \u25c6 \u25c6"
+    },
+    {
+      "id": "patriotic_flag",
+      "name": "爱国旗帜图标",
+      "tags": ["爱国", "国庆", "党建", "正式"],
+      "title_prefix": "\ud83c\udde8\ud83c\uddf3",
+      "section_divider": "\ud83d\udea9\ud83d\udea9\ud83d\udea9",
+      "list_marker": "\u2b50",
+      "highlight_marker": "\ud83c\udfc6",
+      "quote_marker": "\ud83d\udce2",
+      "footer_decoration": "\ud83c\udde8\ud83c\uddf3 \u2726 \ud83c\udde8\ud83c\uddf3"
+    },
+    {
+      "id": "ceremony_grand",
+      "name": "隆重典礼图标",
+      "tags": ["典礼", "开幕式", "颁奖", "庆典"],
+      "title_prefix": "\ud83d\udc51",
+      "section_divider": "\u2501\u2501\u2501\u2501\u2501\u2501",
+      "list_marker": "\ud83d\udc8e",
+      "highlight_marker": "\ud83c\udfc6",
+      "quote_marker": "\ud83d\udcdc",
+      "footer_decoration": "\ud83d\udc51 \ud83c\udfc6 \ud83d\udc51"
+    },
+    {
+      "id": "creative_art",
+      "name": "创意艺术图标",
+      "tags": ["艺术", "创意", "设计", "展览"],
+      "title_prefix": "\ud83c\udfa8",
+      "section_divider": "\u2728\u2728\u2728",
+      "list_marker": "\ud83d\udd38",
+      "highlight_marker": "\ud83d\udcab",
+      "quote_marker": "\ud83c\udfb5",
+      "footer_decoration": "\ud83c\udfa8 \u2728 \ud83c\udfa8"
+    },
+    {
+      "id": "sports_competition",
+      "name": "体育竞赛图标",
+      "tags": ["体育", "运动会", "竞赛", "比赛"],
+      "title_prefix": "\ud83c\udfc3",
+      "section_divider": "\u2501\u2501\u2501\u2501\u2501",
+      "list_marker": "\u25b6",
+      "highlight_marker": "\ud83c\udfc6",
+      "quote_marker": "\ud83d\udcaa",
+      "footer_decoration": "\ud83c\udfc6 \ud83e\udd47 \ud83c\udfc6"
+    },
+    {
+      "id": "volunteer_service",
+      "name": "志愿服务图标",
+      "tags": ["志愿", "公益", "服务", "社区"],
+      "title_prefix": "\ud83e\udd1d",
+      "section_divider": "\u2764\u2764\u2764",
+      "list_marker": "\ud83d\udc9a",
+      "highlight_marker": "\ud83c\udf1f",
+      "quote_marker": "\ud83d\udcac",
+      "footer_decoration": "\u2764 \ud83d\udc9a \u2764"
+    }
+  ]
+}

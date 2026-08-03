@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word 转公众号推文</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f0f2f5; min-height: 100vh; color: #333;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+        /* 顶部标题 */
+        .header { text-align: center; padding: 32px 0 24px; }
+        .header h1 { font-size: 28px; color: #1a1a1a; margin-bottom: 8px; }
+        .header p { font-size: 15px; color: #666; }
+
+        /* 上传区 */
+        .upload-zone {
+            background: #fff; border-radius: 16px; padding: 48px 32px;
+            text-align: center; cursor: pointer;
+            border: 2px dashed #d0d5dd; transition: all 0.25s;
+            margin-bottom: 24px;
+        }
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: #4f7cff; background: #f5f8ff;
+        }
+        .upload-zone .icon {
+            font-size: 48px; margin-bottom: 16px; display: block;
+        }
+        .upload-zone .title { font-size: 18px; color: #1a1a1a; margin-bottom: 6px; }
+        .upload-zone .hint { font-size: 14px; color: #999; }
+        .upload-zone .filename {
+            margin-top: 12px; font-size: 14px; color: #4f7cff; font-weight: 500;
+        }
+
+        /* 生成按钮 */
+        .btn-generate {
+            display: block; width: 100%; padding: 16px;
+            background: #4f7cff; color: #fff; border: none;
+            border-radius: 12px; font-size: 17px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn-generate:hover { background: #3a66e0; }
+        .btn-generate:disabled {
+            background: #b0c4ff; cursor: not-allowed;
+        }
+
+        /* Loading */
+        .loading { text-align: center; padding: 48px 0; }
+        .loading .spinner {
+            width: 44px; height: 44px;
+            border: 4px solid #e0e6f0; border-top-color: #4f7cff;
+            border-radius: 50%; animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading p { color: #666; font-size: 15px; }
+
+        /* 预览区 */
+        .preview-section { margin-top: 24px; }
+        .preview-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px;
+        }
+        .preview-header h2 { font-size: 18px; color: #1a1a1a; }
+        .preview-actions { display: flex; gap: 12px; }
+        .btn-download, .btn-regenerate {
+            padding: 10px 24px; border-radius: 8px; font-size: 14px;
+            font-weight: 500; cursor: pointer; border: none; transition: all 0.2s;
+        }
+        .btn-download { background: #4f7cff; color: #fff; }
+        .btn-download:hover { background: #3a66e0; }
+        .btn-regenerate { background: #f0f2f5; color: #666; }
+        .btn-regenerate:hover { background: #e4e7ec; }
+
+        .preview-frame-wrapper {
+            background: #fff; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        #previewFrame {
+            width: 100%; height: 700px; border: none;
+        }
+
+        /* 错误提示 */
+        .error-msg {
+            background: #fff0f0; color: #e03030; padding: 16px 20px;
+            border-radius: 12px; font-size: 14px; margin-top: 16px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .container { padding: 16px; }
+            .header h1 { font-size: 22px; }
+            .upload-zone { padding: 32px 16px; }
+            #previewFrame { height: 500px; }
+            .preview-actions { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Word 转公众号推文</h1>
+            <p>上传 Word 文档，自动生成排版精美的公众号 HTML 推文</p>
+        </div>
+
+        <!-- 上传区 -->
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+            <span class="icon">📄</span>
+            <div class="title">点击或拖拽上传 Word 文档</div>
+            <div class="hint">支持 .docx 格式</div>
+            <div class="filename" id="filenameDisplay"></div>
+        </div>
+        <input type="file" id="fileInput" accept=".docx,.doc" style="display:none">
+
+        <!-- 生成按钮 -->
+        <button class="btn-generate" id="generateBtn" disabled onclick="generate()">
+            生成推文
+        </button>
+
+        <!-- 错误提示 -->
+        <div id="errorMsg" class="error-msg" style="display:none"></div>
+
+        <!-- Loading -->
+        <div id="loadingDiv" class="loading" style="display:none">
+            <div class="spinner"></div>
+            <p id="loadingText">正在生成中，AI 分析约需 20-30 秒...</p>
+        </div>
+
+        <!-- 预览区 -->
+        <div id="previewSection" class="preview-section" style="display:none">
+            <div class="preview-header">
+                <h2>预览效果</h2>
+                <div class="preview-actions">
+                    <button class="btn-regenerate" onclick="resetPage()">重新生成</button>
+                    <button class="btn-download" onclick="downloadHTML()">下载 HTML</button>
+                </div>
+            </div>
+            <div class="preview-frame-wrapper">
+                <iframe id="previewFrame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFile = null;
+        let currentFilename = null;
+
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const filenameDisplay = document.getElementById('filenameDisplay');
+        const loadingDiv = document.getElementById('loadingDiv');
+        const previewSection = document.getElementById('previewSection');
+        const previewFrame = document.getElementById('previewFrame');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // 文件选择
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                selectFile(e.target.files[0]);
+            }
+        });
+
+        // 拖拽
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                selectFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        function selectFile(file) {
+            if (!file.name.endsWith('.docx') && !file.name.endsWith('.doc')) {
+                showError('请上传 .docx 格式的 Word 文档');
+                return;
+            }
+            selectedFile = file;
+            filenameDisplay.textContent = file.name;
+            generateBtn.disabled = false;
+            hideError();
+        }
+
+        async function generate() {
+            if (!selectedFile) return;
+
+            generateBtn.disabled = true;
+            loadingDiv.style.display = 'block';
+            previewSection.style.display = 'none';
+            hideError();
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+
+            try {
+                const resp = await fetch('/api/generate', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await resp.json();
+
+                if (resp.ok && data.success) {
+                    currentFilename = data.filename;
+                    const blob = new Blob([data.html], { type: 'text/html' });
+                    previewFrame.src = URL.createObjectURL(blob);
+                    loadingDiv.style.display = 'none';
+                    previewSection.style.display = 'block';
+                } else {
+                    throw new Error(data.detail || '生成失败');
+                }
+            } catch (err) {
+                loadingDiv.style.display = 'none';
+                generateBtn.disabled = false;
+                showError(err.message);
+            }
+        }
+
+        function downloadHTML() {
+            if (!currentFilename) return;
+            window.open('/api/download/' + currentFilename, '_blank');
+        }
+
+        function resetPage() {
+            selectedFile = null;
+            currentFilename = null;
+            fileInput.value = '';
+            filenameDisplay.textContent = '';
+            generateBtn.disabled = true;
+            previewSection.style.display = 'none';
+            previewFrame.src = '';
+        }
+
+        function showError(msg) {
+            errorMsg.textContent = msg;
+            errorMsg.style.display = 'block';
+        }
+        function hideError() {
+            errorMsg.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

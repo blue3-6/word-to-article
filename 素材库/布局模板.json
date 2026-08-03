@@ -1,0 +1,167 @@
+{
+  "layouts": [
+    {
+      "id": "card_style",
+      "name": "卡片式布局",
+      "tags": ["通用", "活动", "日常"],
+      "description": "每个段落独立卡片，视觉清晰",
+      "structure": {
+        "container": "圆角卡片容器，卡片间距16px",
+        "title_section": "左侧粗色条标题 + 副标题",
+        "content_blocks": "独立卡片，半透明背景，圆角14px，轻微阴影",
+        "image_placement": "每个图片占位符独立卡片",
+        "summary": "特殊引用块，左侧粗边框，背景色加深",
+        "footer": "分隔线 + 团队标签"
+      },
+      "css_hints": {
+        "card_padding": "20px",
+        "card_border_radius": "14px",
+        "card_margin_bottom": "16px",
+        "card_shadow": "0 2px 8px rgba(0,0,0,0.05)"
+      }
+    },
+    {
+      "id": "timeline_style",
+      "name": "时间轴布局",
+      "tags": ["活动流程", "历史", "纪念"],
+      "description": "左侧时间线，右侧内容，适合流程展示",
+      "structure": {
+        "container": "左侧竖线时间轴容器",
+        "title_section": "顶部大标题 + 时间范围标签",
+        "content_blocks": "时间轴节点，左侧圆点标记，右侧内容卡片",
+        "image_placement": "嵌入时间轴节点",
+        "summary": "时间轴终点，特殊标记",
+        "footer": "底部时间轴收束"
+      },
+      "css_hints": {
+        "timeline_width": "4px",
+        "timeline_color": "主色调",
+        "node_size": "12px",
+        "node_margin": "24px",
+        "content_padding": "16px 20px"
+      }
+    },
+    {
+      "id": "gallery_style",
+      "name": "图片墙布局",
+      "tags": ["多图", "展览", "展示"],
+      "description": "大图+小图网格，突出视觉效果",
+      "structure": {
+        "container": "网格布局容器",
+        "title_section": "顶部标题 + 简介",
+        "content_blocks": "文字段落穿插在图片之间",
+        "image_placement": "大图（占满宽度）+ 小图（2列网格）交替",
+        "summary": "底部总结卡片",
+        "footer": "版权信息"
+      },
+      "css_hints": {
+        "large_image_height": "240px",
+        "small_image_height": "150px",
+        "grid_gap": "12px",
+        "image_border_radius": "12px"
+      }
+    },
+    {
+      "id": "quote_style",
+      "name": "引用块布局",
+      "tags": ["总结", "观点", "报告"],
+      "description": "大量引用块，突出核心内容",
+      "structure": {
+        "container": "简洁容器",
+        "title_section": "居中标题 + 作者/团队",
+        "content_blocks": "引用块包裹，左侧粗边框",
+        "image_placement": "引用块内嵌图片",
+        "summary": "特殊大引用块，居中文字",
+        "footer": "简洁落款"
+      },
+      "css_hints": {
+        "quote_border_width": "4px",
+        "quote_padding": "16px 20px",
+        "quote_margin": "16px 0",
+        "quote_bg": "辅助色"
+      }
+    },
+    {
+      "id": "magazine_style",
+      "name": "杂志式布局",
+      "tags": ["丰富", "杂志", "宣传"],
+      "description": "大小卡片混排，视觉丰富",
+      "structure": {
+        "container": "杂志风格容器，左右边距不对称",
+        "title_section": "大标题 + 装饰元素",
+        "content_blocks": "大小卡片混排，部分卡片有背景色",
+        "image_placement": "图片与文字并排或叠加",
+        "summary": "特殊排版区域",
+        "footer": "装饰性底栏"
+      },
+      "css_hints": {
+        "large_card_width": "100%",
+        "small_card_width": "48%",
+        "card_gap": "4%",
+        "featured_card_bg": "辅助色"
+      }
+    },
+    {
+      "id": "comparison_style",
+      "name": "对比栏布局",
+      "tags": ["对比", "数据", "分析"],
+      "description": "左右对比或数据展示",
+      "structure": {
+        "container": "对比容器",
+        "title_section": "标题 + 对比维度说明",
+        "content_blocks": "左右两栏或表格形式",
+        "image_placement": "对比图片并排",
+        "summary": "对比结论区域",
+        "footer": "数据来源说明"
+      },
+      "css_hints": {
+        "column_gap": "16px",
+        "column_border": "分隔线",
+        "data_highlight_bg": "强调色浅色"
+      }
+    },
+    {
+      "id": "chapter_hierarchy",
+      "name": "章节层级布局",
+      "tags": ["有标题", "章节", "报告", "总结"],
+      "description": "检测小标题并编号，层级分明，适合结构化内容",
+      "structure": {
+        "container": "主容器，小标题分段组织",
+        "title_section": "主标题居中，副标题在下方",
+        "content_blocks": "按小标题分段，每段独立区域",
+        "subtitle_style": {
+          "font_size": "20px",
+          "font_weight": "bold",
+          "left_number": "自动编号（1. 2. 3.）",
+          "left_border": "左侧4px主色调色条",
+          "padding": "16px 20px",
+          "margin_top": "24px",
+          "background": "辅助色浅色背景"
+        },
+        "body_style": {
+          "indent": "段落首行缩进2em",
+          "line_height": "1.8",
+          "margin_bottom": "12px"
+        },
+        "image_placement": "图片居中，圆角边框，下方可加图注",
+        "special_elements": {
+          "key_point": "重要内容用引用块包裹，左侧粗边框",
+          "list": "有序/无序列表，左侧带序号圆点",
+          "highlight": "关键词用强调色背景高亮"
+        },
+        "footer": "分隔线 + 落款标签"
+      },
+      "css_hints": {
+        "subtitle_font_size": "20px",
+        "subtitle_font_weight": "bold",
+        "subtitle_left_border": "4px solid 主色调",
+        "subtitle_background": "辅助色",
+        "subtitle_padding": "12px 16px",
+        "subtitle_margin_top": "24px",
+        "number_color": "强调色",
+        "body_indent": "2em",
+        "paragraph_margin": "12px"
+      }
+    }
+  ]
+}
